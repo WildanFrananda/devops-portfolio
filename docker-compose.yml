@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  the-lanangs:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - lanangs-network
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - the-lanangs
+    networks:
+      - lanangs-network
+
+networks:
+  lanangs-network:
+    driver: bridge
