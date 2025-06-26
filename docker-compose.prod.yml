@@ -2,18 +2,13 @@ version: '3.8'
 
 services:
   the-lanangs:
-    image: registry.franbytelabs.biz.id/the-lanangs:latest
+    image: registry.gitlab.com/stt-terpadu-nurul-fikri/devops/242/lanang-ogah-mundur/final-project:latest
     restart: unless-stopped
     environment:
       - NODE_ENV=production
-      - DATABASE_URL=${DATABASE_URL}
-      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
-      - API_BASE_URL=${API_BASE_URL}
+      - PORT=3000
     networks:
-      - lanangs-network
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.lanangs.rule=Host(\"franbytelabs.biz.id\")"
+      - lanangs-net
 
   nginx:
     image: nginx:alpine
@@ -22,38 +17,13 @@ services:
       - "443:443"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf
-      - ./nginx/ssl:/etc/nginx/ssl
       - /etc/letsencrypt:/etc/letsencrypt
     depends_on:
       - the-lanangs
     restart: unless-stopped
     networks:
-      - lanangs-network
-
-  redis:
-    image: redis:alpine
-    restart: unless-stopped
-    volumes:
-      - redis_data:/data
-    networks:
-      - lanangs-network
-
-  postgres:
-    image: postgres:15-alpine
-    restart: unless-stopped
-    environment:
-      - POSTGRES_DB=${POSTGRES_DB}
-      - POSTGRES_USER=${POSTGRES_USER}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - lanangs-network
-
-volumes:
-  redis_data:
-  postgres_data:
+      - lanangs-net
 
 networks:
-  lanangs-network:
+  lanangs-net:
     driver: bridge

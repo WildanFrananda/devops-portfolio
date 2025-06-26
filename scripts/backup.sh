@@ -1,5 +1,5 @@
 #!/bin/bash
-# scripts/backup.sh
+# backup.sh
 
 set -e
 
@@ -7,27 +7,23 @@ BACKUP_DIR="/home/lanang/backups"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 PROJECT_DIR="/home/lanang/the-lanangs"
 
-echo "🔄 Starting backup process..."
+echo "💾 Starting backup process..."
 
 # Create backup directory
 mkdir -p $BACKUP_DIR
 
-# Backup database if exists
-if docker ps | grep -q postgres; then
-    echo "📊 Backing up database..."
-    docker exec postgres pg_dump -U $POSTGRES_USER $POSTGRES_DB > $BACKUP_DIR/db_backup_$TIMESTAMP.sql
-fi
+# Backup project files
+echo "📁 Backing up project files..."
+tar -czf $BACKUP_DIR/project_backup_$TIMESTAMP.tar.gz -C $PROJECT_DIR .
 
-# Backup volumes
-echo "💾 Backing up volumes..."
-docker run --rm -v the-lanangs_postgres_data:/data -v $BACKUP_DIR:/backup alpine tar czf /backup/postgres_data_$TIMESTAMP.tar.gz -C /data .
-docker run --rm -v the-lanangs_redis_data:/data -v $BACKUP_DIR:/backup alpine tar czf /backup/redis_data_$TIMESTAMP.tar.gz -C /data .
+# Backup docker images
+echo "🐳 Backing up current docker image..."
+docker save registry.gitlab.com/stt-terpadu-nurul-fikri/devops/242/lanang-ogah-mundur/final-project:latest > $BACKUP_DIR/image_backup_$TIMESTAMP.tar
 
-# Backup environment files
-echo "⚙️ Backing up environment..."
-cp $PROJECT_DIR/.env $BACKUP_DIR/env_backup_$TIMESTAMP
-
-# Clean old backups (keep last 7 days)
-find $BACKUP_DIR -name "*backup*" -mtime +7 -delete
+# Clean old backups (keep last 5)
+echo "🧹 Cleaning old backups..."
+ls -t $BACKUP_DIR/project_backup_*.tar.gz | tail -n +6 | xargs -r rm
+ls -t $BACKUP_DIR/image_backup_*.tar | tail -n +6 | xargs -r rm
 
 echo "✅ Backup completed successfully!"
+echo "📍 Backup location: $BACKUP_DIR"
