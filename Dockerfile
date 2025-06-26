@@ -3,6 +3,8 @@ FROM node:18-slim AS base
 
 # Install dependencies only when needed
 FROM base AS deps
+RUN apt-get update -y \
+&& apt-get install -y openssl
 WORKDIR /app
 
 # Install dependencies based on the preferred package manager
