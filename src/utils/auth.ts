@@ -4,16 +4,12 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import GitHubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
 import EmailProvider from "next-auth/providers/email";
-import { PrismaAdapter } from "@auth/prisma-adapter";
-import { PrismaClient } from "@prisma/client";
-import { prisma } from "./prismaDB";
 import type { Adapter } from "next-auth/adapters";
 
 export const authOptions: NextAuthOptions = {
   pages: {
     signIn: "/auth/signin",
   },
-  adapter: PrismaAdapter(prisma) as Adapter,
   secret: process.env.SECRET,
   session: {
     strategy: "jwt",
@@ -27,40 +23,39 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
         username: { label: "Username", type: "text", placeholder: "Jhon Doe" },
       },
+      async authorize(credentials, req) {
+        const { email, password } = credentials as {
+          email: string;
+          password: string;
+        };
 
-      async authorize(credentials) {
-        // check to see if email and password is there
-        if (!credentials?.email || !credentials?.password) {
-          throw new Error("Please enter an email or password");
+        if (!email || !password) {
+          throw new Error("Missing Fields");
         }
 
-        // check to see if user already exist
-        const user = await prisma.user.findUnique({
-          where: {
-            email: credentials.email,
-          },
-        });
+        const formatedEmail = email.toLowerCase();
 
-        // if user was not found
-        if (!user || !user?.password) {
-          throw new Error("Invalid email or password");
+        // Here you would typically fetch the user from your database
+        // For example:
+        // const user = await getUserByEmail(formatedEmail);
+
+        // Simulating a user for demonstration purposes
+        const user = {
+          id: "1",
+          name: "Jhon Doe",
+          email: formatedEmail,
+          password: await bcrypt.hash("password", 10), // Replace with actual hashed password from DB
+        };
+
+        if (user && (await bcrypt.compare(password, user.password))) {
+          return {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+          };
         }
-
-        // check to see if passwords match
-        const passwordMatch = await bcrypt.compare(
-          credentials.password,
-          user.password,
-        );
-
-        // console.log(passwordMatch);
-
-        if (!passwordMatch) {
-          console.log("test", passwordMatch);
-          throw new Error("Incorrect password");
-        }
-
-        return user;
-      },
+        throw new Error("Invalid Credentials");
+    },
     }),
 
     GitHubProvider({

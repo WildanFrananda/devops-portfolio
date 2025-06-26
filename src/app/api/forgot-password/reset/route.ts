@@ -1,4 +1,3 @@
-import { prisma } from "@/utils/prismaDB";
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { sendEmail } from "@/utils/email";
@@ -13,32 +12,6 @@ export async function POST(request: Request) {
 
 	const formatedEmail = email.toLowerCase();
 
-	const user = await prisma.user.findUnique({
-		where: {
-			email: formatedEmail,
-		},
-	});
-
-	if (!user) {
-		return new NextResponse("User doesn't exist", { status: 400 });
-	}
-
-	const resetToken = crypto.randomBytes(20).toString("hex");
-
-	const passwordResetTokenExp = new Date();
-	passwordResetTokenExp.setMinutes(passwordResetTokenExp.getMinutes() + 10);
-
-	await prisma.user.update({
-		where: {
-			email: formatedEmail,
-		},
-		data: {
-			passwordResetToken: resetToken,
-			passwordResetTokenExp,
-		},
-	});
-
-	const resetURL = `${process.env.SITE_URL}/reset-password/${resetToken}`;
 
 	try {
 		await sendEmail({
@@ -48,7 +21,6 @@ export async function POST(request: Request) {
       <div>
         <h1>You requested a password reset</h1>
         <p>Click the link below to reset your password</p>
-        <a href="${resetURL}" target="_blank">Reset Password</a>
       </div>
       `,
 		});
