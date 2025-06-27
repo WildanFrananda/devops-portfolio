@@ -2,6 +2,7 @@ version: '3.8'
 
 services:
   the-lanangs:
+    build: .
     image: registry.gitlab.com/stt-terpadu-nurul-fikri/devops/242/lanang-ogah-mundur/final-project:latest
     restart: unless-stopped
     ports:
