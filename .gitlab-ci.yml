@@ -59,10 +59,9 @@ deploy:
     - chmod 644 ~/.ssh/known_hosts
   script:
     - echo "🚀 Starting deployment..."
-    - ssh -p $SSH_PORT $SSH_USER@$SSH_HOST "cd $DEPLOY_PATH && ./deploy.sh $CI_COMMIT_SHORT_SHA"
+    - ssh -p $SSH_PORT $SSH_USER@$SSH_HOST "cd $DEPLOY_PATH && ./scripts/deploy.sh $CI_COMMIT_SHORT_SHA"
   only:
     - main
-  when: manual
   environment:
     name: production
     url: https://franbytelabs.biz.id
