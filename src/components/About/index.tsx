@@ -62,7 +62,7 @@ const About = () => {
                         03
                       </span>
                       <span className="block text-base font-semibold text-white">
-                        Saya Memiliki
+                        Saya
                       </span>
                       <span className="block text-base font-medium text-white text-opacity-70">
                         Berpengalaman selama

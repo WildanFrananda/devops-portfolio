@@ -6,8 +6,8 @@ const teamData: TeamType[] = [
   {
     id: 1,
     name: "Wildan Frananda",
-    designation: "Fullstack Web Developer | Mobile Developer",
-    image: "/images/team/wildan1.png",
+    designation: "Software Engineer",
+    image: "/images/team/wildan.png",
     facebookLink: "/#",
     twitterLink: "/#",
     instagramLink: "/#",
@@ -20,6 +20,15 @@ const teamData: TeamType[] = [
     facebookLink: "/#",
     twitterLink: "/#",
     instagramLink: "/#",
+  },
+  {
+    id: 3,
+    name: "Arly Haryanto Pamungkas",
+    designation: "DevOps Engineer",
+    image: "/images/team/arly.png",
+    facebookLink: "/#",
+    twitterLink: "https://x.com/arly_bungsu28?s=21",
+    instagramLink: "https://www.instagram.com/arly.pamungkas",
   },
 ];
 
