@@ -32,9 +32,9 @@ const Team = () => {
       <div className="container">
         <div className="mb-[60px]">
           <SectionTitle
-            subtitle="Our Team"
-            title="Meet Our Team"
-            paragraph="There are many variations of passages of Lorem Ipsum available but the majority have suffered alteration in some form."
+            subtitle="Tim Kami"
+            title="Perkenalkan Tim Kami"
+            paragraph="Setiap anggota tim kami membawa keahlian unik dan dedikasi penuh untuk memastikan kesuksesan Anda."
             width="640px"
             center
           />

@@ -16,7 +16,7 @@ const Hero = () => {
                 data-wow-delay=".2s"
               >
                 <h1 className="mb-6 text-3xl font-bold leading-snug text-white sm:text-4xl sm:leading-snug lg:text-5xl lg:leading-[1.2]">
-                  The Lanangs: Level Up Your Workflow.
+                  The Lanangs: Naikan Level Produktivitasmu.
                 </h1>
                 <p className="mx-auto mb-9 max-w-[600px] text-base font-medium text-white sm:text-lg sm:leading-[1.44]">
                   Yo, kita The Lanangs! Kita ngulik <b>automasi, pipeline CI/CD, dan cloud</b> buat ngubah proses deploy yang ribet jadi otomatis dan efisien. Intinya, biar developer bisa fokus ngoding, bukan pusingin server.
@@ -45,7 +45,7 @@ const Hero = () => {
                           </clipPath>
                         </defs>
                       </svg>
-                      Show Me The Code
+                      Lihat Kode
                     </Link>
                   </li>
                 </ul>
