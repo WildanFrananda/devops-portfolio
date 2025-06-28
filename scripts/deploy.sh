@@ -7,7 +7,7 @@ IMAGE_TAG=${1:-latest}
 PROJECT_DIR="/home/lanang/the-lanangs"
 IMAGE_NAME="registry.gitlab.com/stt-terpadu-nurul-fikri/devops/242/lanang-ogah-mundur/final-project"
 
-echo "🚀 Memulai deployment..."
+echo "🚀 Starting deployment..."
 cd $PROJECT_DIR
 
 if [ -f .env ]; then
