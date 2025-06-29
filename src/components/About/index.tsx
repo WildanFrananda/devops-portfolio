@@ -10,10 +10,11 @@ import {
   TypingAnimation,
 } from "@/components/magicui/terminal";
 import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
+import { LineShadowText } from "../magicui/line-shadow-text"
+import { VelocityScroll } from "../magicui/scroll-based-velocity"
 
 const About = () => {
   return (
-    // PERBAIKAN: Section dibuat full-screen dan gelap
     <section
       id="about"
       className="relative flex h-screen w-full items-center justify-center bg-slate-950"
@@ -21,7 +22,6 @@ const About = () => {
       <div className="container">
         <div className="-mx-4 flex flex-wrap items-center">
           
-          {/* Kolom Kiri: Teks & Tombol */}
           <div className="w-full px-4 lg:w-1/2">
             <motion.div
               initial={{ opacity: 0, x: -50 }}

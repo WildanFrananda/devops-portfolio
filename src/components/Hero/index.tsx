@@ -1,12 +1,9 @@
-// src/components/Hero/index.tsx
-
 "use client";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {Meteors} from "@/components/magicui/meteors";
 import { TypingAnimation } from "@/components/magicui/typing-animation";
-// Impor komponen tombol yang baru dan sudah rapi
 import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
 
 const Hero = () => {
@@ -33,11 +30,10 @@ const Hero = () => {
             ease: "easeInOut",
           }}
         >
-          Yo, kita The Lanangs! Kita ngulik automasi, pipeline CI/CD, dan cloud
+          kita The Lanangs! Kita ngulik automasi, pipeline CI/CD, dan cloud
           buat ngubah proses deploy yang ribet jadi otomatis dan efisien.
           Intinya, biar developer bisa fokus ngoding, bukan pusingin server.
         </motion.p>
-        
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -48,10 +44,9 @@ const Hero = () => {
           }}
           className="flex items-center justify-center"
         >
-          {/* Implementasi yang benar dan rapi */}
-          <Link href="https://gitlab.com/username" target="_blank">
+          <Link href="https://gitlab.com/WildanFrananda" target="_blank">
             <InteractiveHoverButton>
-              Lihat Proyek di GitLab
+              Lihat Profile Gitlab
             </InteractiveHoverButton>
           </Link>
         </motion.div>

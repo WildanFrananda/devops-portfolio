@@ -7,14 +7,16 @@ import Contact from "@/components/Contact";
 import Faq from "@/components/Faq";
 import Features from "@/components/Features";
 import Hero from "@/components/Hero";
+import { ScrollProgress } from "@/components/magicui/scroll-progress"
 import Pricing from "@/components/Pricing";
 import Team from "@/components/Team";
 import Testimonials from "@/components/Testimonials";
+import { SmoothCursor } from "@/components/ui/smooth-cursor"
 import { getAllPosts } from "@/utils/markdown";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "The Lanangs"
+  title: "The Lanangs",
 };
 
 export default function Home() {
@@ -22,18 +24,11 @@ export default function Home() {
 
   return (
     <main>
-      <ScrollUp />
+      <ScrollProgress />
       <Hero />
-      {/* <Features /> */}
       <About />
-      {/* <CallToAction />
-      <Pricing />
-      <Testimonials />
-      <Faq /> */}
       <Team />
-      {/* <HomeBlogSection posts={posts} />
-      <Contact />
-      <Clients /> */}
+      <SmoothCursor />
     </main>
   );
 }
