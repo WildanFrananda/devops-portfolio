@@ -1,18 +1,24 @@
 {
-  "name": "play-nextjs",
-  "version": "2.2.0",
+  "name": "devops-lanang",
+  "version": "2.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
+    "@magiclabs/ui": "^0.27.4",
     "axios": "^1.6.2",
     "bcrypt": "^5.0.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "date-fns": "^3.4.0",
+    "framer-motion": "^11.2.11",
     "gray-matter": "^4.0.3",
+    "lucide-react": "^0.525.0",
+    "motion": "^12.19.2",
     "next": "15.3.0",
     "next-auth": "4.24.11",
     "next-themes": "^0.4.6",
@@ -26,7 +32,9 @@
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
     "stripe": "^14.7.0",
-    "tailgrids": "^2.2.7"
+    "tailgrids": "^2.2.7",
+    "tailwind-merge": "^3.3.1",
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@types/bcrypt": "^5.0.2",

@@ -41,7 +41,7 @@ export default function RootLayout({
               defaultTheme="light"
             >
               <ToasterContext />
-              <Header />
+              {/* <Header /> */}
               {children}
               <Footer />
               <ScrollToTop />

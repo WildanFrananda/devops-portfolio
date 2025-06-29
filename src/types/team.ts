@@ -5,5 +5,7 @@ export type TeamType = {
   image: string;
   facebookLink: string;
   twitterLink: string;
+  linkedinLink: string;
   instagramLink: string;
+  githubLink: string;
 };
