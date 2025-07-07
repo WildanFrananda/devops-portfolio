@@ -39,7 +39,7 @@ const About = () => {
                 saja pada kodemu, biar kami yang urus sisanya.
               </p>
 
-              <Link href="https://www.linkedin.com/in/wildanfrananda" target="_blank">
+              <Link href="https://gitlab.com/stt-terpadu-nurul-fikri/devops/242/lanang-ogah-mundur/final-project" target="_blank">
                 <InteractiveHoverButton>
                   Kepo Lebih Lanjut?
                 </InteractiveHoverButton>
