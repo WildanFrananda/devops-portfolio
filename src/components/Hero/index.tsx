@@ -18,7 +18,7 @@ const Hero = () => {
         <TypingAnimation
           className="mb-6 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl lg:leading-tight"
           duration={70}
-        >The Lanangs: Naikan Level Produktivitasmu.</TypingAnimation>
+        >The Lanangs: Naikan Level Produktivitasmu</TypingAnimation>
 
         <motion.p
           className="mx-auto mb-10 max-w-xl text-base font-medium text-gray-300 sm:text-lg"
