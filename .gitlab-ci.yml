@@ -10,7 +10,7 @@ variables:
   LATEST_TAG: $CI_REGISTRY_IMAGE:latest
   SSH_USER: lanang
   SSH_HOST: labs.nurulfikri.ac.id
-  SSH_PORT: "22249"
+  SSH_PORT: "22245"
   DEPLOY_PATH: /home/lanang/the-lanangs
 
 build:
